@@ -1,0 +1,21 @@
+# Memory evidence excerpts (Performance768D1M, Cohere 1M x 768D, warm-python 0.7.5, GCP n2-highmem-8, 64 GB)
+
+## Index build log line (official CLI load run)
+2026-11-28 09:49:32,281 | INFO |WARM index built over 1000000 vectors: 1263170028 payload bytes
+
+## Heap residency (default), concurrency 1 then 10, ef 128 to 800 sweep (whole run)
+# A sampler polled about every 2 s. avail_mb = the MemAvailable column of `free -m`; rss_gb = summed RSS of the benchmark worker processes (spawn_main).
+# Highest and lowest avail_mb over the run: 63240 and 49198; the drop is 14042 MB. Lines around the minimum:
+09:57:14 avail_mb=49229 rss_gb=14.5
+09:57:16 avail_mb=49229 rss_gb=14.5
+09:57:18 avail_mb=49228 rss_gb=14.5
+09:57:20 avail_mb=49198 rss_gb=14.5
+09:57:22 avail_mb=49206 rss_gb=14.5
+
+## --residency mapped, ef 128, concurrency 1 then 10 (one run)
+# Same sampler. Highest and lowest avail_mb: 63228 and 61262; the drop is 1966 MB. rss_gb counts a shared mapping once per process, so it does not show the saving. Lines around the minimum:
+10:05:13 avail_mb=61269 rss_gb=14.5
+10:05:15 avail_mb=61265 rss_gb=14.5
+10:05:17 avail_mb=61264 rss_gb=14.5
+10:05:19 avail_mb=61262 rss_gb=14.5
+10:05:21 avail_mb=61264 rss_gb=14.5

@@ -1,5 +1,5 @@
 """Usage: python probe.py <dataset dir> <--path dir of the CLI run>
-Offline recall probe of the saved WARM index (warm-python 0.6.4 wheel) against the Cohere 1M ground truth.
+Offline recall probe of the saved WARM index (the installed warm-python wheel; the version is printed) against the Cohere 1M ground truth.
 Same queries and ground truth as the CLI run (test.parquet, neighbors.parquet, k=100). rerank=ef unless the second column says otherwise."""
 import numpy as np, pandas as pd, time, importlib.metadata as m
 import writerslogic_warm as w
