@@ -1,5 +1,5 @@
 {
-  "run_id": "b66f161bce2642e7af364e6f5637a865",
+  "run_id": "a138ceec24ca4aae973c7f74b136690e",
   "task_label": "warm-py0.7.5-mapped-ef128",
   "results": [
     {
@@ -8,39 +8,39 @@
         "insert_duration": 0.0,
         "optimize_duration": 0.0,
         "load_duration": 0.0,
-        "qps": 19888.6438,
-        "serial_latency_p99": 0.0004,
+        "qps": 19478.4941,
+        "serial_latency_p99": 0.0003,
         "serial_latency_p95": 0.0003,
         "serial_latency_p50": 0.0003,
-        "recall": 0.9106,
+        "recall": 0.9203,
         "recall_at": {
-          "100": 0.9106
+          "100": 0.9203
         },
-        "ndcg": 0.9244,
+        "ndcg": 0.9333,
         "mrr": 0.0,
         "conc_num_list": [
           1,
           10
         ],
         "conc_qps_list": [
-          4133.7062,
-          19888.6438
+          4074.269,
+          19478.4941
         ],
         "conc_latency_p99_list": [
-          0.00030385306010202837,
-          0.003477953830119986
+          0.0002965419498877963,
+          0.0034678139200332225
         ],
         "conc_latency_p95_list": [
-          0.0002859250498545407,
-          0.0004897799999525887
+          0.00028187774989874015,
+          0.0004825681502779844
         ],
         "conc_latency_p50_list": [
-          0.00024223850005000713,
-          0.0003975629999786179
+          0.00024575950010330416,
+          0.00040703500008021365
         ],
         "conc_latency_avg_list": [
-          0.00024048544551149496,
-          0.0004955978956322897
+          0.00024393935412982126,
+          0.0005066779357693395
         ],
         "payload_profile": "ids_only",
         "payload_estimated_bytes_per_query": 2000,
@@ -76,7 +76,7 @@
         "db_config": {
           "db_label": "gcp-n2-warm-py0.7.5-mapped",
           "version": "",
-          "note": "warm-python 0.7.5 (PyPI), source tag py-v0.7.5; GCP n2-highmem-8 8 vCPU Xeon 2.60GHz 64GB Ubuntu 24.04; M=16 efC=300 -> degree 32 build_ef 300; rerank=ef; idle machine",
+          "note": "warm-python 0.7.5 (PyPI), source tag py-v0.7.5; client commit 760e0f6 (build profile max-recall); GCP n2-highmem-8 8 vCPU Xeon 2.60GHz 64GB Ubuntu 24.04; M=16 efC=300 -> degree 32 build_ef 300; rerank=ef; idle machine",
           "path": "<index dir>"
         },
         "db_case_config": {
@@ -88,7 +88,8 @@
           "code_bits": 4,
           "residual_bits": 8,
           "threads": 0,
-          "residency": "mapped"
+          "residency": "mapped",
+          "build_profile": "max-recall"
         },
         "case_config": {
           "case_id": 5,
@@ -110,7 +111,7 @@
           "search_concurrent"
         ],
         "load_concurrency": 0,
-        "insert_batch_size": 100
+        "insert_batch_size": 1000
       },
       "label": ":)",
       "dataset_metadata": null
