@@ -1,0 +1,115 @@
+{
+  "run_id": "bd9eec0e83314f8382a824ed92c870a5",
+  "task_label": "warm-py0.7.5-mem-heap",
+  "results": [
+    {
+      "metrics": {
+        "max_load_count": 0,
+        "insert_duration": 0.0,
+        "optimize_duration": 0.0,
+        "load_duration": 0.0,
+        "qps": 12864.4797,
+        "serial_latency_p99": 0.0004,
+        "serial_latency_p95": 0.0003,
+        "serial_latency_p50": 0.0003,
+        "recall": 0.9203,
+        "recall_at": {
+          "100": 0.9203
+        },
+        "ndcg": 0.9333,
+        "mrr": 0.0,
+        "conc_num_list": [
+          10
+        ],
+        "conc_qps_list": [
+          12864.4797
+        ],
+        "conc_latency_p99_list": [
+          0.0035580230600055526
+        ],
+        "conc_latency_p95_list": [
+          0.0005749907499925653
+        ],
+        "conc_latency_p50_list": [
+          0.0004664989999980662
+        ],
+        "conc_latency_avg_list": [
+          0.0005801315987246061
+        ],
+        "payload_profile": "ids_only",
+        "payload_estimated_bytes_per_query": 2000,
+        "inserted_count": 0,
+        "insert_rows_per_second": 0.0,
+        "insert_completion_seconds": 0.0,
+        "searchable_after_insert_seconds": 0.0,
+        "indexed_after_searchable_seconds": 0.0,
+        "additional_parameters": {
+          "ground_truth": {
+            "file": "neighbors.parquet",
+            "query_count": 1000,
+            "width": 1000
+          }
+        },
+        "st_ideal_insert_duration": 0,
+        "st_search_stage_list": [],
+        "st_search_time_list": [],
+        "st_max_qps_list_list": [],
+        "st_recall_list": [],
+        "st_ndcg_list": [],
+        "st_serial_latency_p99_list": [],
+        "st_serial_latency_p95_list": [],
+        "st_conc_failed_rate_list": [],
+        "st_conc_num_list_list": [],
+        "st_conc_qps_list_list": [],
+        "st_conc_latency_p99_list_list": [],
+        "st_conc_latency_p95_list_list": [],
+        "st_conc_latency_avg_list_list": []
+      },
+      "task_config": {
+        "db": "Warm",
+        "db_config": {
+          "db_label": "gcp-n2-warm-py0.7.5-mem-heap",
+          "version": "",
+          "note": "warm-python 0.7.5 (PyPI), source tag py-v0.7.5; client commit 760e0f6 (build profile max-recall); GCP n2-highmem-8 8 vCPU Xeon 2.60GHz 64GB Ubuntu 24.04; M=16 efC=300 -> degree 32 build_ef 300; rerank=ef; idle machine; memory run, concurrency 10 only, saved max-recall index",
+          "path": "<index dir>"
+        },
+        "db_case_config": {
+          "metric_type": "COSINE",
+          "m": 16,
+          "ef_construction": 300,
+          "ef_search": 128,
+          "rerank": 0,
+          "code_bits": 4,
+          "residual_bits": 8,
+          "threads": 0,
+          "residency": "heap",
+          "build_profile": "max-recall"
+        },
+        "case_config": {
+          "case_id": 5,
+          "custom_case": {},
+          "payload_profile": "ids_only",
+          "k": 100,
+          "concurrency_search_config": {
+            "num_concurrency": [
+              10
+            ],
+            "concurrency_duration": 30,
+            "concurrency_timeout": 3600,
+            "serial_cooldown": 0.0
+          }
+        },
+        "stages": [
+          "search_serial",
+          "search_concurrent"
+        ],
+        "load_concurrency": 0,
+        "insert_batch_size": 100
+      },
+      "label": ":)",
+      "dataset_metadata": null
+    }
+  ],
+  "file_fmt": "result_{}_{}_{}.json",
+  "timestamp": 1795824000.0
+}
